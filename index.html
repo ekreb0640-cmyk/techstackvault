@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechStackVault — Vetted AI &amp; Tech Tools Directory</title>
+<style>
+  :root {
+    --bg: #080b12;
+    --surface: #111624;
+    --surface-hover: #161d2f;
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #f3f6fc;
+    --muted: #9aa7bd;
+    --cyan: #00e5ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: radial-gradient(circle at top center, #131c33 0%, var(--bg) 60%);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(14px);
+    background: rgba(8, 11, 18, 0.86);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 18px;
+  }
+  .header-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .brand span { color: var(--cyan); }
+  .search-input {
+    flex: 1 1 260px;
+    max-width: 440px;
+    background: #141b2c;
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    outline: none;
+  }
+  .search-input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.16);
+  }
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 18px 16px 48px;
+  }
+  .latest-banner {
+    background: rgba(0, 229, 255, 0.08);
+    border: 1px solid rgba(0, 229, 255, 0.25);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 0.92rem;
+    color: #d7f7ff;
+    margin-bottom: 16px;
+  }
+  .categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .cat-btn {
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .cat-btn:hover { color: #fff; border-color: rgba(255,255,255,0.25); }
+  .cat-btn.active {
+    background: var(--cyan);
+    color: #070a10;
+    border-color: var(--cyan);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    background: var(--surface-hover);
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
+  }
+  .code-pill {
+    background: var(--accent);
+    color: #07090f;
+  }
+  .free-pill {
+    background: rgba(34, 197, 94, 0.16);
+    color: #86efac;
+    border: 1px solid rgba(34, 197, 94, 0.35);
+  }
+  .featured {
+    align-self: flex-start;
+    background: rgba(255, 215, 45, 0.16);
+    color: #fde047;
+    border: 1px solid rgba(255, 215, 45, 0.4);
+  }
+  .cat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .card h2 {
+    margin: 2px 0 0;
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+  .tagline {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .price-text {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .pros {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.86rem;
+    color: #e2e8f0;
+    flex-grow: 1;
+  }
+  .pros li {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .check {
+    color: var(--accent);
+    font-weight: 800;
+  }
+  .cta {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: var(--accent);
+    color: #060911;
+    font-weight: 800;
+    font-size: 0.92rem;
+    padding: 11px 14px;
+    border-radius: 10px;
+    margin-top: 6px;
+    transition: opacity 0.15s ease;
+  }
+  .cta:hover { opacity: 0.9; }
+  .empty-state {
+    display: none;
+    text-align: center;
+    padding: 40px 16px;
+    color: var(--muted);
+  }
+  footer {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 16px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">TechStackVault<span>.</span></div>
+      <input id="searchInput" type="search" class="search-input" placeholder="Search Tool #01, AI, VPN, Notion..." aria-label="Search tools">
+    </div>
+  </header>
+
+  <main class="container">
+    <div class='latest-banner'>Latest Video: <strong>3 Faceless Creator Tools You Can Start With $0 Today (#TechStack)</strong> &mdash; Search the tool code below</div>
+    <div class="categories" role="tablist" aria-label="Categories">
+      <button class="cat-btn active" data-cat="all">All Tools</button>
+      <button class="cat-btn" data-cat="ai_productivity">AI &amp; Productivity</button>
+      <button class="cat-btn" data-cat="student_study">Student &amp; Study</button>
+      <button class="cat-btn" data-cat="creator_video">Creator &amp; Video</button>
+      <button class="cat-btn" data-cat="pc_gaming_security">PC, Gaming &amp; Security</button>
+    </div>
+
+    <section id="toolsGrid" class="grid">
+      
+            <article class="card" data-category="ai_productivity" data-search="tool-01 #01 01 notion &amp; notion ai all-in-one workspace, wikis, and ai notes for students and solo builders. ai &amp; productivity free personal plan" style="--accent: rgb(0, 229, 255);">
+                <div class="card-top">
+                    <span class="pill code-pill">TOOL #01</span>
+                    <span class="cat-label">AI &amp; Productivity</span>
+                </div>
+                
+                <h2>Notion &amp; Notion AI</h2>
+                <p class="tagline">All-in-one workspace, wikis, and AI notes for students and solo builders.</p>
+                <div class="meta-row">
+                    <span class="pill free-pill">FREE PERSONAL PLAN</span>
+                    <span class="price-text">Free personal plan; Plus from $10/mo</span>
+                </div>
+                <ul class="pros"><li><span class='check'>+</span>Free student &amp; personal workspace</li><li><span class='check'>+</span>Organizes notes, tasks &amp; databases</li><li><span class='check'>+</span>Instant AI summaries &amp; Q&amp;A search</li></ul>
+                <a class="cta" href="https://www.notion.so/product/ai" target="_blank" rel="noopener noreferrer sponsored">
+                    Try Free / Official Link &rarr;
+                </a>
+            </article>
+            
+            <article class="card" data-category="ai_productivity" data-search="tool-02 #02 02 monica ai browser sidebar copilot with gpt, claude, pdf chat &amp; quick web summaries. ai &amp; productivity free daily quota" style="--accent: rgb(124, 92, 255);">
+                <div class="card-top">
+                    <span class="pill code-pill">TOOL #02</span>
+                    <span class="cat-label">AI &amp; Productivity</span>
+                </div>
+                <span class='pill featured'>FEATURED IN LATEST VIDEO</span>
+                <h2>Monica AI</h2>
+                <p class="tagline">Browser sidebar copilot with GPT, Claude, PDF chat &amp; quick web summaries.</p>
+                <div class="meta-row">
+                    <span class="pill free-pill">FREE DAILY QUOTA</span>
+                    <span class="price-text">Free daily quota; Pro from $9.90/mo</span>
+                </div>
+                <ul class="pros"><li><span class='check'>+</span>Works right inside Chrome &amp; Edge</li><li><span class='check'>+</span>Summarizes long YouTube &amp; PDFs fast</li><li><span class='check'>+</span>All top AI models in one sidebar</li></ul>
+                <a class="cta" href="https://monica.im/" target="_blank" rel="noopener noreferrer sponsored">
+                    Try Free / Official Link &rarr;
+                </a>
+            </article>
+            
+            <article class="card" data-category="ai_productivity" data-search="tool-03 #03 03 writesonic seo article writer, research assistant, and content workflow suite. ai &amp; productivity free trial credits" style="--accent: rgb(56, 189, 248);">
+                <div class="card-top">
+                    <span class="pill code-pill">TOOL #03</span>
+                    <span class="cat-label">AI &amp; Productivity</span>
+                </div>
+                
+                <h2>Writesonic</h2>
+                <p class="tagline">SEO article writer, research assistant, and content workflow suite.</p>
+                <div class="meta-row">
+                    <span class="pill free-pill">FREE TRIAL CREDITS</span>
+                    <span class="price-text">Free trial credits; Paid from $16/mo</span>
+                </div>
+                <ul class="pros"><li><span class='check'>+</span>Real-time web factual citations</li><li><span class='check'>+</span>Fast outlines &amp; SEO draft templates</li><li><span class='check'>+</span>Generous free trial to test first</li></ul>
+                <a class="cta" href="https://writesonic.com/" target="_blank" rel="noopener noreferrer sponsored">
+                    Try Free / Official Link &rarr;
+                </a>
+            </article>
+            
+            <article class="card" data-category="student_study" data-search="tool-04 #04 04 gamma app turn rough notes into polished slide decks and docs in 30 seconds. student &amp; study 400 free ai credits" style="--accent: rgb(255, 196, 0);">
+                <div class="card-top">
+                    <span class="pill code-pill">TOOL #04</span>
+                    <span class="cat-label">Student &amp; Study</span>
+                </div>
+                
+                <h2>Gamma App</h2>
+                <p class="tagline">Turn rough notes into polished slide decks and docs in 30 seconds.</p>
+                <div class="meta-row">
+                    <span class="pill free-pill">400 FREE AI CREDITS</span>
+                    <span class="price-text">400 free AI credits; Plus from $8/mo</span>
+                </div>
+                <ul class="pros"><li><span class='check'>+</span>Builds clean decks from 1 prompt</li><li><span class='check'>+</span>Exports directly to PPTX and PDF</li><li><span class='check'>+</span>Zero manual slide alignment pain</li></ul>
+                <a class="cta" href="https://gamma.app/" target="_blank" rel="noopener noreferrer sponsored">
+                    Try Free / Official Link &rarr;
+                </a>
+            </article>
+            
+            <article class="card" data-category="student_study" data-search="tool-05 #05 05 quillbot academic paraphraser, grammar checker, and citation generator. student &amp; study free forever tier" style="--accent: rgb(34, 197, 94);">
+                <div class="card-top">
+                    <span class="pill code-pill">TOOL #05</span>
+                    <span class="cat-label">Student &amp; Study</span>
+                </div>
+                <span class='pill featured'>FEATURED IN LATEST VIDEO</span>
+                <h2>QuillBot</h2>
+                <p class="tagline">Academic paraphraser, grammar checker, and citation generator.</p>
+                <div class="meta-row">
+                    <span class="pill free-pill">FREE FOREVER TIER</span>
+                    <span class="price-text">Free tier forever; Premium from $8.33/mo</span>
+                </div>
+                <ul class="pros"><li><span class='check'>+</span>Fixes grammar &amp; tone in 1 click</li><li><span class='check'>+</span>Built-in APA &amp; MLA citation builder</li><li><span class='check'>+</span>Browser extension for Google Docs</li></ul>
+                <a class="cta" href="https://quillbot.com/" target="_blank" rel="noopener noreferrer sponsored">
+                    Try Free / Official Link &rarr;
+                </a>
+            </article>
+            
+            <article class="card" data-category="student_study" data-search="tool-06 #06 06 speechify listen to textbooks, research pdfs, and articles at 2x natural speed. student &amp; study free reader tier" style="--accent: rgb(59, 130, 246);">
+                <div class="card-top">
+                    <span class="pill code-pill">TOOL #06</span>
+                    <span class="cat-label">Student &amp; Study</span>
+                </div>
+                
+                <h2>Speechify</h2>
+                <p class="tagline">Listen to textbooks, research PDFs, and articles at 2x natural speed.</p>
+                <div class="meta-row">
+                    <span class="pill free-pill">FREE READER TIER</span>
+                    <span class="price-text">Free basic voices; Premium annual plan</span>
+                </div>
+                <ul class="pros"><li><span class='check'>+</span>Reads PDFs &amp; screenshots aloud</li><li><span class='check'>+</span>High-speed 2x listening saves hours</li><li><span class='check'>+</span>Syncs across phone and laptop</li></ul>
+                <a class="cta" href="https://speechify.com/" target="_blank" rel="noopener noreferrer sponsored">
+                    Try Free / Official Link &rarr;
+                </a>
+            </article>
+            
+            <article class="card" data-category="creator_video" data-search="tool-07 #07 07 opusclip turn long podcasts or streams into 10 viral vertical shorts in one click. creator &amp; video 60 free mins/mo" style="--accent: rgb(244, 63, 94);">
+                <div class="card-top">
+                    <span class="pill code-pill">TOOL #07</span>
+                    <span class="cat-label">Creator &amp; Video</span>
+                </div>
+                <span class='pill featured'>FEATURED IN LATEST VIDEO</span>
+                <h2>OpusClip</h2>
+                <p class="tagline">Turn long podcasts or streams into 10 viral vertical Shorts in one click.</p>
+                <div class="meta-row">
+                    <span class="pill free-pill">60 FREE MINS/MO</span>
+                    <span class="price-text">60 free mins/mo; Starter from $15/mo</span>
+                </div>
+                <ul class="pros"><li><span class='check'>+</span>Auto-detects viral hook moments</li><li><span class='check'>+</span>Active speaker face-tracking crop</li><li><span class='check'>+</span>Animated captions ready for Shorts</li></ul>
+                <a class="cta" href="https://www.opus.pro/" target="_blank" rel="noopener noreferrer sponsored">
+                    Try Free / Official Link &rarr;
+                </a>
+            </article>
+            
+            <article class="card" data-category="creator_video" data-search="tool-08 #08 08 submagic hormozi-style animated captions, b-roll, and sound effects for reels. creator &amp; video 3 free videos" style="--accent: rgb(251, 146, 60);">
+                <div class="card-top">
+                    <span class="pill code-pill">TOOL #08</span>
+                    <span class="cat-label">Creator &amp; Video</span>
+                </div>
+                
+                <h2>Submagic</h2>
+                <p class="tagline">Hormozi-style animated captions, B-roll, and sound effects for Reels.</p>
+                <div class="meta-row">
+                    <span class="pill free-pill">3 FREE VIDEOS</span>
+                    <span class="price-text">3 free videos; Starter from $14/mo</span>
+                </div>
+                <ul class="pros"><li><span class='check'>+</span>Auto-syncs punchy word captions</li><li><span class='check'>+</span>Adds zoom cuts &amp; B-roll in seconds</li><li><span class='check'>+</span>Built for TikTok, Reels &amp; Shorts</li></ul>
+                <a class="cta" href="https://www.submagic.co/" target="_blank" rel="noopener noreferrer sponsored">
+                    Try Free / Official Link &rarr;
+                </a>
+            </article>
+            
+            <article class="card" data-category="creator_video" data-search="tool-09 #09 09 elevenlabs studio-grade lifelike ai voiceovers and dubbing for faceless channels. creator &amp; video 10k free chars/mo" style="--accent: rgb(168, 85, 247);">
+                <div class="card-top">
+                    <span class="pill code-pill">TOOL #09</span>
+                    <span class="cat-label">Creator &amp; Video</span>
+                </div>
+                
+                <h2>ElevenLabs</h2>
+                <p class="tagline">Studio-grade lifelike AI voiceovers and dubbing for faceless channels.</p>
+                <div class="meta-row">
+                    <span class="pill free-pill">10K FREE CHARS/MO</span>
+                    <span class="price-text">10,000 free chars/mo; Starter $5/mo</span>
+                </div>
+                <ul class="pros"><li><span class='check'>+</span>Human-like pacing &amp; emotion control</li><li><span class='check'>+</span>Supports 30+ languages &amp; voice clone</li><li><span class='check'>+</span>10,000 free characters every month</li></ul>
+                <a class="cta" href="https://elevenlabs.io/" target="_blank" rel="noopener noreferrer sponsored">
+                    Try Free / Official Link &rarr;
+                </a>
+            </article>
+            
+            <article class="card" data-category="pc_gaming_security" data-search="tool-10 #10 10 nordvpn encrypt dorm/cafe wi-fi traffic with threat protection and high speeds. pc, gaming &amp; security 30-day risk free" style="--accent: rgb(56, 189, 248);">
+                <div class="card-top">
+                    <span class="pill code-pill">TOOL #10</span>
+                    <span class="cat-label">PC, Gaming &amp; Security</span>
+                </div>
+                
+                <h2>NordVPN</h2>
+                <p class="tagline">Encrypt dorm/cafe Wi-Fi traffic with Threat Protection and high speeds.</p>
+                <div class="meta-row">
+                    <span class="pill free-pill">30-DAY RISK FREE</span>
+                    <span class="price-text">30-day money-back; Plans from ~$3/mo</span>
+                </div>
+                <ul class="pros"><li><span class='check'>+</span>Protects logins on public dorm Wi-Fi</li><li><span class='check'>+</span>Fast NordLynx protocol for low lag</li><li><span class='check'>+</span>Blocks malicious links &amp; trackers</li></ul>
+                <a class="cta" href="https://nordvpn.com/" target="_blank" rel="noopener noreferrer sponsored">
+                    Try Free / Official Link &rarr;
+                </a>
+            </article>
+            
+            <article class="card" data-category="pc_gaming_security" data-search="tool-11 #11 11 exitlag multi-path packet routing optimizer to cut ping spikes and packet loss. pc, gaming &amp; security 3-day free trial" style="--accent: rgb(239, 68, 68);">
+                <div class="card-top">
+                    <span class="pill code-pill">TOOL #11</span>
+                    <span class="cat-label">PC, Gaming &amp; Security</span>
+                </div>
+                
+                <h2>ExitLag</h2>
+                <p class="tagline">Multi-path packet routing optimizer to cut ping spikes and packet loss.</p>
+                <div class="meta-row">
+                    <span class="pill free-pill">3-DAY FREE TRIAL</span>
+                    <span class="price-text">3-day free trial; Monthly/Annual plans</span>
+                </div>
+                <ul class="pros"><li><span class='check'>+</span>Optimizes routes for 1,500+ PC games</li><li><span class='check'>+</span>Reduces jitter and packet loss fast</li><li><span class='check'>+</span>3-day no-card trial to verify ping</li></ul>
+                <a class="cta" href="https://www.exitlag.com/" target="_blank" rel="noopener noreferrer sponsored">
+                    Try Free / Official Link &rarr;
+                </a>
+            </article>
+            
+            <article class="card" data-category="pc_gaming_security" data-search="tool-12 #12 12 hostinger budget cloud &amp; ai web hosting for student portfolios, blogs, and saas. pc, gaming &amp; security free domain on annual" style="--accent: rgb(139, 92, 246);">
+                <div class="card-top">
+                    <span class="pill code-pill">TOOL #12</span>
+                    <span class="cat-label">PC, Gaming &amp; Security</span>
+                </div>
+                
+                <h2>Hostinger</h2>
+                <p class="tagline">Budget cloud &amp; AI web hosting for student portfolios, blogs, and SaaS.</p>
+                <div class="meta-row">
+                    <span class="pill free-pill">FREE DOMAIN ON ANNUAL</span>
+                    <span class="price-text">30-day money-back; From ~$2.99/mo</span>
+                </div>
+                <ul class="pros"><li><span class='check'>+</span>One-click WordPress &amp; AI site setup</li><li><span class='check'>+</span>Free SSL &amp; domain on annual tiers</li><li><span class='check'>+</span>Lowest entry cost for side projects</li></ul>
+                <a class="cta" href="https://www.hostinger.com/" target="_blank" rel="noopener noreferrer sponsored">
+                    Try Free / Official Link &rarr;
+                </a>
+            </article>
+            
+    </section>
+    <div id="emptyState" class="empty-state">No tools match that code or keyword. Try searching "#01" or "AI".</div>
+  </main>
+
+  <footer>
+    Affiliate Disclosure: Some links on this page are partner/affiliate links. If you upgrade through them, we may earn a commission at zero extra cost to you.
+  </footer>
+
+  <script>
+    (function() {
+      let activeCategory = 'all';
+      const searchEl = document.getElementById('searchInput');
+      const cards = Array.from(document.querySelectorAll('#toolsGrid .card'));
+      const emptyEl = document.getElementById('emptyState');
+      const buttons = Array.from(document.querySelectorAll('.cat-btn'));
+
+      function applyFilters() {
+        const q = (searchEl.value || '').trim().toLowerCase();
+        let visible = 0;
+        cards.forEach(card => {
+          const cat = card.getAttribute('data-category') || '';
+          const blob = card.getAttribute('data-search') || '';
+          const matchCat = activeCategory === 'all' || cat === activeCategory;
+          const matchQuery = !q || blob.includes(q);
+          const show = matchCat && matchQuery;
+          card.style.display = show ? 'flex' : 'none';
+          if (show) visible++;
+        });
+        emptyEl.style.display = visible === 0 ? 'block' : 'none';
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeCategory = btn.getAttribute('data-cat') || 'all';
+          applyFilters();
+        });
+      });
+
+      searchEl.addEventListener('input', applyFilters);
+    })();
+  </script>
+</body>
+</html>
