@@ -142,6 +142,17 @@
     color: #86efac;
     border: 1px solid rgba(34, 197, 94, 0.35);
   }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .verified-pill {
+    background: rgba(0, 229, 255, 0.16);
+    color: #67e8f9;
+    border: 1px solid rgba(0, 229, 255, 0.45);
+  }
   .featured {
     align-self: flex-start;
     background: rgba(255, 215, 45, 0.16);
@@ -234,7 +245,7 @@
   </header>
 
   <main class="container">
-    <div class='latest-banner'>Latest Video: <strong>3 Faceless Creator Tools You Can Start With $0 Today (#TechStack)</strong> &mdash; Search the tool code below</div>
+    <div class='latest-banner'>Latest Video: <strong>Webflow Stack Picks 2026</strong> &mdash; Search the tool code below</div>
     <div class="categories" role="tablist" aria-label="Categories">
       <button class="cat-btn active" data-cat="all">All Tools</button>
       <button class="cat-btn" data-cat="ai_productivity">AI &amp; Productivity</button>
@@ -245,12 +256,12 @@
 
     <section id="toolsGrid" class="grid">
       
-            <article class="card" data-category="creator_video" data-search="tool-09 #09 09 elevenlabs studio-grade lifelike ai voiceovers and dubbing for faceless channels. creator &amp; video 10k free chars/mo" style="--accent: rgb(168, 85, 247);">
+            <article class="card" data-tool-id="TOOL-09" data-affiliate-active="true" data-category="creator_video" data-search="tool-09 #09 09 elevenlabs studio-grade lifelike ai voiceovers and dubbing for faceless channels. creator &amp; video 10k free chars/mo" style="--accent: rgb(168, 85, 247);">
                 <div class="card-top">
                     <span class="pill code-pill">TOOL #09</span>
                     <span class="cat-label">Creator &amp; Video</span>
                 </div>
-                
+                <div class='badge-row'><span class='pill verified-pill'>VERIFIED PARTNER LINK</span></div>
                 <h2>ElevenLabs</h2>
                 <p class="tagline">Studio-grade lifelike AI voiceovers and dubbing for faceless channels.</p>
                 <div class="meta-row">
@@ -263,12 +274,12 @@
                 </a>
             </article>
             
-            <article class="card" data-category="student_study" data-search="tool-05 #05 05 quillbot academic paraphraser, grammar checker, and citation generator. student &amp; study free forever tier" style="--accent: rgb(34, 197, 94);">
+            <article class="card" data-tool-id="TOOL-05" data-affiliate-active="false" data-category="student_study" data-search="tool-05 #05 05 quillbot academic paraphraser, grammar checker, and citation generator. student &amp; study free forever tier" style="--accent: rgb(34, 197, 94);">
                 <div class="card-top">
                     <span class="pill code-pill">TOOL #05</span>
                     <span class="cat-label">Student &amp; Study</span>
                 </div>
-                <span class='pill featured'>FEATURED IN LATEST VIDEO</span>
+                
                 <h2>QuillBot</h2>
                 <p class="tagline">Academic paraphraser, grammar checker, and citation generator.</p>
                 <div class="meta-row">
@@ -281,7 +292,7 @@
                 </a>
             </article>
             
-            <article class="card" data-category="ai_productivity" data-search="tool-13 #13 13 clickup &amp; clickup brain all-in-one docs, tasks, sprint planner &amp; ai knowledge assistant. ai &amp; productivity free forever plan" style="--accent: rgb(124, 92, 255);">
+            <article class="card" data-tool-id="TOOL-13" data-affiliate-active="false" data-category="ai_productivity" data-search="tool-13 #13 13 clickup &amp; clickup brain all-in-one docs, tasks, sprint planner &amp; ai knowledge assistant. ai &amp; productivity free forever plan" style="--accent: rgb(124, 92, 255);">
                 <div class="card-top">
                     <span class="pill code-pill">TOOL #13</span>
                     <span class="cat-label">AI &amp; Productivity</span>
@@ -299,12 +310,12 @@
                 </a>
             </article>
             
-            <article class="card" data-category="ai_productivity" data-search="tool-14 #14 14 webflow visual no-code website builder with clean hosting &amp; ai site tools. ai &amp; productivity free starter site" style="--accent: rgb(56, 189, 248);">
+            <article class="card" data-tool-id="TOOL-14" data-affiliate-active="false" data-category="ai_productivity" data-search="tool-14 #14 14 webflow visual no-code website builder with clean hosting &amp; ai site tools. ai &amp; productivity free starter site" style="--accent: rgb(56, 189, 248);">
                 <div class="card-top">
                     <span class="pill code-pill">TOOL #14</span>
                     <span class="cat-label">AI &amp; Productivity</span>
                 </div>
-                
+                <div class='badge-row'><span class='pill featured'>FEATURED IN LATEST VIDEO</span></div>
                 <h2>Webflow</h2>
                 <p class="tagline">Visual no-code website builder with clean hosting &amp; AI site tools.</p>
                 <div class="meta-row">
@@ -317,12 +328,12 @@
                 </a>
             </article>
             
-            <article class="card" data-category="creator_video" data-search="tool-15 #15 15 capcut pro fast desktop &amp; mobile video editor with auto-captions and ai cuts. creator &amp; video free desktop editor" style="--accent: rgb(0, 229, 255);">
+            <article class="card" data-tool-id="TOOL-15" data-affiliate-active="false" data-category="creator_video" data-search="tool-15 #15 15 capcut pro fast desktop &amp; mobile video editor with auto-captions and ai cuts. creator &amp; video free desktop editor" style="--accent: rgb(0, 229, 255);">
                 <div class="card-top">
                     <span class="pill code-pill">TOOL #15</span>
                     <span class="cat-label">Creator &amp; Video</span>
                 </div>
-                
+                <div class='badge-row'><span class='pill featured'>FEATURED IN LATEST VIDEO</span></div>
                 <h2>CapCut Pro</h2>
                 <p class="tagline">Fast desktop &amp; mobile video editor with auto-captions and AI cuts.</p>
                 <div class="meta-row">
@@ -335,7 +346,7 @@
                 </a>
             </article>
             
-            <article class="card" data-category="student_study" data-search="tool-16 #16 16 canva pro ai presentations, thumbnails, resumes &amp; social graphics in minutes. student &amp; study free + 30-day pro trial" style="--accent: rgb(255, 196, 0);">
+            <article class="card" data-tool-id="TOOL-16" data-affiliate-active="false" data-category="student_study" data-search="tool-16 #16 16 canva pro ai presentations, thumbnails, resumes &amp; social graphics in minutes. student &amp; study free + 30-day pro trial" style="--accent: rgb(255, 196, 0);">
                 <div class="card-top">
                     <span class="pill code-pill">TOOL #16</span>
                     <span class="cat-label">Student &amp; Study</span>
@@ -353,12 +364,12 @@
                 </a>
             </article>
             
-            <article class="card" data-category="pc_gaming_security" data-search="tool-10 #10 10 nordvpn encrypt dorm/cafe wi-fi traffic with threat protection and high speeds. pc, gaming &amp; security 30-day risk free" style="--accent: rgb(59, 130, 246);">
+            <article class="card" data-tool-id="TOOL-10" data-affiliate-active="false" data-category="pc_gaming_security" data-search="tool-10 #10 10 nordvpn encrypt dorm/cafe wi-fi traffic with threat protection and high speeds. pc, gaming &amp; security 30-day risk free" style="--accent: rgb(59, 130, 246);">
                 <div class="card-top">
                     <span class="pill code-pill">TOOL #10</span>
                     <span class="cat-label">PC, Gaming &amp; Security</span>
                 </div>
-                
+                <div class='badge-row'><span class='pill featured'>FEATURED IN LATEST VIDEO</span></div>
                 <h2>NordVPN</h2>
                 <p class="tagline">Encrypt dorm/cafe Wi-Fi traffic with Threat Protection and high speeds.</p>
                 <div class="meta-row">
@@ -371,7 +382,7 @@
                 </a>
             </article>
             
-            <article class="card" data-category="pc_gaming_security" data-search="tool-12 #12 12 hostinger budget cloud &amp; ai web hosting for student portfolios, blogs, and saas. pc, gaming &amp; security free domain on annual" style="--accent: rgb(139, 92, 246);">
+            <article class="card" data-tool-id="TOOL-12" data-affiliate-active="false" data-category="pc_gaming_security" data-search="tool-12 #12 12 hostinger budget cloud &amp; ai web hosting for student portfolios, blogs, and saas. pc, gaming &amp; security free domain on annual" style="--accent: rgb(139, 92, 246);">
                 <div class="card-top">
                     <span class="pill code-pill">TOOL #12</span>
                     <span class="cat-label">PC, Gaming &amp; Security</span>
@@ -389,7 +400,7 @@
                 </a>
             </article>
             
-            <article class="card" data-category="pc_gaming_security" data-search="tool-17 #17 17 surfshark vpn budget-friendly vpn &amp; malware shield for unlimited student devices. pc, gaming &amp; security unlimited devices" style="--accent: rgb(20, 184, 166);">
+            <article class="card" data-tool-id="TOOL-17" data-affiliate-active="false" data-category="pc_gaming_security" data-search="tool-17 #17 17 surfshark vpn budget-friendly vpn &amp; malware shield for unlimited student devices. pc, gaming &amp; security unlimited devices" style="--accent: rgb(20, 184, 166);">
                 <div class="card-top">
                     <span class="pill code-pill">TOOL #17</span>
                     <span class="cat-label">PC, Gaming &amp; Security</span>
@@ -407,7 +418,7 @@
                 </a>
             </article>
             
-            <article class="card" data-category="creator_video" data-search="tool-18 #18 18 envato elements unlimited 4k b-roll, sound effects, premiere presets &amp; fonts. creator &amp; video free monthly assets" style="--accent: rgb(251, 146, 60);">
+            <article class="card" data-tool-id="TOOL-18" data-affiliate-active="false" data-category="creator_video" data-search="tool-18 #18 18 envato elements unlimited 4k b-roll, sound effects, premiere presets &amp; fonts. creator &amp; video free monthly assets" style="--accent: rgb(251, 146, 60);">
                 <div class="card-top">
                     <span class="pill code-pill">TOOL #18</span>
                     <span class="cat-label">Creator &amp; Video</span>
@@ -425,7 +436,7 @@
                 </a>
             </article>
             
-            <article class="card" data-category="ai_productivity" data-search="tool-01 #01 01 notion &amp; notion ai all-in-one workspace, wikis, and ai notes for students and solo builders. ai &amp; productivity free personal plan" style="--accent: rgb(0, 229, 255);">
+            <article class="card" data-tool-id="TOOL-01" data-affiliate-active="false" data-category="ai_productivity" data-search="tool-01 #01 01 notion &amp; notion ai all-in-one workspace, wikis, and ai notes for students and solo builders. ai &amp; productivity free personal plan" style="--accent: rgb(0, 229, 255);">
                 <div class="card-top">
                     <span class="pill code-pill">TOOL #01</span>
                     <span class="cat-label">AI &amp; Productivity</span>
@@ -443,12 +454,12 @@
                 </a>
             </article>
             
-            <article class="card" data-category="ai_productivity" data-search="tool-02 #02 02 monica ai browser sidebar copilot with gpt, claude, pdf chat &amp; quick web summaries. ai &amp; productivity free daily quota" style="--accent: rgb(124, 92, 255);">
+            <article class="card" data-tool-id="TOOL-02" data-affiliate-active="false" data-category="ai_productivity" data-search="tool-02 #02 02 monica ai browser sidebar copilot with gpt, claude, pdf chat &amp; quick web summaries. ai &amp; productivity free daily quota" style="--accent: rgb(124, 92, 255);">
                 <div class="card-top">
                     <span class="pill code-pill">TOOL #02</span>
                     <span class="cat-label">AI &amp; Productivity</span>
                 </div>
-                <span class='pill featured'>FEATURED IN LATEST VIDEO</span>
+                
                 <h2>Monica AI</h2>
                 <p class="tagline">Browser sidebar copilot with GPT, Claude, PDF chat &amp; quick web summaries.</p>
                 <div class="meta-row">
@@ -461,7 +472,7 @@
                 </a>
             </article>
             
-            <article class="card" data-category="student_study" data-search="tool-04 #04 04 gamma app turn rough notes into polished slide decks and docs in 30 seconds. student &amp; study 400 free ai credits" style="--accent: rgb(255, 196, 0);">
+            <article class="card" data-tool-id="TOOL-04" data-affiliate-active="false" data-category="student_study" data-search="tool-04 #04 04 gamma app turn rough notes into polished slide decks and docs in 30 seconds. student &amp; study 400 free ai credits" style="--accent: rgb(255, 196, 0);">
                 <div class="card-top">
                     <span class="pill code-pill">TOOL #04</span>
                     <span class="cat-label">Student &amp; Study</span>
@@ -479,12 +490,12 @@
                 </a>
             </article>
             
-            <article class="card" data-category="creator_video" data-search="tool-07 #07 07 opusclip turn long podcasts or streams into 10 viral vertical shorts in one click. creator &amp; video 60 free mins/mo" style="--accent: rgb(244, 63, 94);">
+            <article class="card" data-tool-id="TOOL-07" data-affiliate-active="false" data-category="creator_video" data-search="tool-07 #07 07 opusclip turn long podcasts or streams into 10 viral vertical shorts in one click. creator &amp; video 60 free mins/mo" style="--accent: rgb(244, 63, 94);">
                 <div class="card-top">
                     <span class="pill code-pill">TOOL #07</span>
                     <span class="cat-label">Creator &amp; Video</span>
                 </div>
-                <span class='pill featured'>FEATURED IN LATEST VIDEO</span>
+                
                 <h2>OpusClip</h2>
                 <p class="tagline">Turn long podcasts or streams into 10 viral vertical Shorts in one click.</p>
                 <div class="meta-row">
@@ -538,6 +549,26 @@
       });
 
       searchEl.addEventListener('input', applyFilters);
+
+      const params = new URLSearchParams(window.location.search);
+      const rawCode = (params.get('code') || '').trim();
+      const rawQuery = (params.get('q') || '').trim();
+      const initialSearch = rawQuery || (/^[0-9]$/.test(rawCode) ? '0' + rawCode : rawCode);
+      if (initialSearch) {
+        searchEl.value = initialSearch;
+      }
+
+      const rawCat = (params.get('cat') || params.get('category') || '').trim().toLowerCase();
+      if (rawCat) {
+        const matchBtn = buttons.find(b => (b.getAttribute('data-cat') || '').toLowerCase() === rawCat);
+        if (matchBtn) {
+          buttons.forEach(b => b.classList.remove('active'));
+          matchBtn.classList.add('active');
+          activeCategory = matchBtn.getAttribute('data-cat') || 'all';
+        }
+      }
+
+      applyFilters();
     })();
   </script>
 </body>
